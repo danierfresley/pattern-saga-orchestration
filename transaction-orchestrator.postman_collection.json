@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Transaction Orchestrator IT-TEST-001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8090" },
+    { "key": "transactionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Create transaction CARD",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test('response_code 000', () => pm.expect(json.response_code).to.eql('000'));",
+              "if (json.data && json.data.transaction_id) {",
+              "  pm.collectionVariables.set('transactionId', json.data.transaction_id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_transaction_id\": \"postman-{{$timestamp}}\",\n  \"amount_cents\": 50000,\n  \"currency\": \"COP\",\n  \"country\": \"CO\",\n  \"payment_method_id\": \"CARD\",\n  \"webhook_url\": \"https://example.com/hooks/payment\",\n  \"redirect_url\": \"https://example.com/payment/return\",\n  \"description\": \"Postman demo\",\n  \"customer\": {\n    \"document_type\": \"CC\",\n    \"document_number\": \"1098765432\",\n    \"country_calling_code\": \"+57\",\n    \"phone_number\": \"3015558899\",\n    \"email\": \"candidato@example.com\",\n    \"first_name\": \"Juan\",\n    \"first_surname\": \"Perez\"\n  }\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/transactions"
+      }
+    },
+    {
+      "name": "Get transaction by id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/transactions/{{transactionId}}"
+      }
+    },
+    {
+      "name": "Create transaction PSE (may reject)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_transaction_id\": \"pse-{{$timestamp}}\",\n  \"amount_cents\": 49999,\n  \"currency\": \"COP\",\n  \"country\": \"CO\",\n  \"payment_method_id\": \"PSE\",\n  \"webhook_url\": \"https://example.com/hooks/payment\",\n  \"redirect_url\": \"https://example.com/payment/return\",\n  \"customer\": {\n    \"document_type\": \"CC\",\n    \"document_number\": \"1098765432\",\n    \"country_calling_code\": \"+57\",\n    \"phone_number\": \"3015558899\",\n    \"email\": \"candidato@example.com\",\n    \"first_name\": \"Juan\",\n    \"first_surname\": \"Perez\"\n  }\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/transactions"
+      }
+    }
+  ]
+}

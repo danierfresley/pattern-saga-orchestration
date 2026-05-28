@@ -1,0 +1,7 @@
+CREATE DATABASE orchestrator_db;
+CREATE DATABASE payment_db;
+CREATE DATABASE notification_db;
+
+GRANT ALL PRIVILEGES ON DATABASE orchestrator_db TO app;
+GRANT ALL PRIVILEGES ON DATABASE payment_db TO app;
+GRANT ALL PRIVILEGES ON DATABASE notification_db TO app;

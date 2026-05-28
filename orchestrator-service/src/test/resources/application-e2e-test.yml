@@ -1,0 +1,8 @@
+spring:
+  kafka:
+    listener:
+      auto-startup: true
+
+saga:
+  outbox:
+    relay-delay-ms: 300
